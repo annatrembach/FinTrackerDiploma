@@ -5,7 +5,7 @@ import com.tracker.UserService.models.User;
 import com.tracker.UserService.repository.UserRepository;
 import com.tracker.UserService.requests.LoginRequest;
 import com.tracker.UserService.responses.AuthResponse;
-import com.tracker.UserService.services.CustomerUserServiceImpl;
+import com.tracker.UserService.services.impls.CustomerUserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +32,8 @@ public class AuthController {
     private PasswordEncoder passwordEncoder;
     @Autowired
     private CustomerUserServiceImpl customerUserDetails;
+    @Autowired
+    private JwtProvider jwtProvider;
 
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> createUser(
@@ -58,7 +60,7 @@ public class AuthController {
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(email, password);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        String token = JwtProvider.generateToken(authentication);
+        String token = jwtProvider.generateToken(authentication, savedUser.getId());
 
         AuthResponse authResponse = new AuthResponse();
         authResponse.setJwt(token);
@@ -75,7 +77,7 @@ public class AuthController {
         Authentication authentication = authenticate(username, password);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        String token = JwtProvider.generateToken(authentication);
+        String token = jwtProvider.generateToken(authentication, userRepository.findByEmail(username).getId());
 
         User user = userRepository.findByEmail(username);
 

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  db:
+    image: ankane/pgvector:latest
+    container_name: DB
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: FinanceTracker
+    ports:
+      - "5433:5432"
+    volumes:
+      - ft_db_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: Rabbit
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  redis:
+    image: redis:7
+    container_name: Redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  embedding:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-latest
+    container_name: EmbeddingService
+    ports:
+      - "8085:80"
+    command:
+      - "--model-id=sentence-transformers/all-MiniLM-L6-v2"
+      - "--port=80"
+
+volumes:
+  ft_db_data:
+  tei_model_cache:

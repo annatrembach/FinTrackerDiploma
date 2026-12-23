@@ -10,11 +10,16 @@
         <module name="ApiGatewayService" />
         <module name="TransactionService" />
         <module name="UserService" />
+        <module name="AIService" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="finance-tracker" target="1.5" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="AIService" options="-parameters" />
       <module name="ApiGatewayService" options="-parameters" />
       <module name="GoalService" options="-parameters" />
       <module name="TransactionService" options="-parameters" />

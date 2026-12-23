@@ -328,5 +328,4 @@ Spending trends, expense distribution, financial health score, anomalies and rec
   <img src="pages/AIAnalyze_F.jpg" alt="AI Analysis" width="900"/>
   <img src="pages/AIAnalyze_S.jpg" alt="AI Analysis" width="900"/>
 </p>
- 
----
+

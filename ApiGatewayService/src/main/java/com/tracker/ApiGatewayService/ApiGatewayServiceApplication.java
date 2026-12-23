@@ -30,9 +30,15 @@ public class ApiGatewayServiceApplication {
 				.route("CategoryService", r -> r.path("/api/categories/**")
 						.filters(f -> f.filter(jwtAuthFilter.apply(new JwtAuthGatewayFilter.Config())))
 						.uri("http://localhost:8082"))
+				.route("ScheduledTransactionService", r -> r.path("/api/scheduled-transactions/**")
+						.filters(f -> f.filter(jwtAuthFilter.apply(new JwtAuthGatewayFilter.Config())))
+						.uri("http://localhost:8082"))
 				.route("GoalsService", r -> r.path("/api/goals/**")
 						.filters(f -> f.filter(jwtAuthFilter.apply(new JwtAuthGatewayFilter.Config())))
 						.uri("http://localhost:8083"))
+				.route("AIService", r -> r.path("/api/ai/**")
+						.filters(f -> f.filter(jwtAuthFilter.apply(new JwtAuthGatewayFilter.Config())))
+						.uri("http://localhost:8084"))
 				.build();
 	}
 }

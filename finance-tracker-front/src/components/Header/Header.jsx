@@ -45,18 +45,18 @@ function Header({ setIsSidebarOpen }) {
   };
 
   const pinkPages = ['/dashboard', '/goals'];
-  const turquoisePages = ['/profile', '/transactions'];
+  const turquoisePages = ['/profile', '/transactions', '/chat'];
 
   let navColorClass = '';
   if (pinkPages.includes(location.pathname)) {
     navColorClass = 'nav-pink';
   } else if (turquoisePages.includes(location.pathname)) {
     navColorClass = 'nav-turquoise';
-  }
+  } 
 
   return (
-    <div className={`navbar-fixed ${navColorClass}`}>
-      <nav>
+    <div className={`navbar-fixed`}>
+      <nav className={navColorClass}>
         <div className="nav-wrapper">
           <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
           <a onClick={handleBurgerClick} className="show-burger" style={{ cursor: 'pointer' }}>
@@ -74,8 +74,10 @@ function Header({ setIsSidebarOpen }) {
       <ul id="slide-out" className="sidenav" ref={sidenavRef}>
         <li><a href="/profile">Profile</a></li>
         <li><a href="/dashboard">Dashboard</a></li>
-        <li><a href="/goals">My Goals</a></li>
-        <li><a href="/transactions">My Transactions</a></li>
+        <li><a href="/goals">Goals</a></li>
+        <li><a href="/transactions">Transactions</a></li>
+        <li><a href="/scheduled-transactions">Scheduled transactions</a></li>
+        <li><a href="/ai">AI Assistance</a></li>
         {user && (
           <li className="li-sidenav-btn">
             <button onClick={handleLogout} className="sidenav-btn">

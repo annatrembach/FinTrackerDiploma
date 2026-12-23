@@ -3,9 +3,11 @@ package com.tracker.ApiGatewayService.filters;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +16,8 @@ import javax.crypto.SecretKey;
 @Component
 public class JwtAuthGatewayFilter extends AbstractGatewayFilterFactory<JwtAuthGatewayFilter.Config> {
 
-    private static final String SECRET_KEY = "rvbirbwivbiwbvwisvksvsevekvrbrierv";
+    @Value("${jwt.secret}")
+    private String secretKey;
 
     public JwtAuthGatewayFilter() {
         super(Config.class);
@@ -36,9 +39,10 @@ public class JwtAuthGatewayFilter extends AbstractGatewayFilterFactory<JwtAuthGa
             String jwtToken = authHeader.substring(7);
 
             try {
-                SecretKey key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
-                Claims claims = Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(jwtToken).getBody();
-
+                SecretKey key = Keys.hmacShaKeyFor(secretKey.getBytes());
+                Claims claims = Jwts.parser()
+                        .verifyWith(key).build()
+                        .parseSignedClaims(jwtToken).getPayload();
                 String email = claims.get("email", String.class);
                 String authorities = claims.get("authorities", String.class);
 
@@ -49,6 +53,8 @@ public class JwtAuthGatewayFilter extends AbstractGatewayFilterFactory<JwtAuthGa
 
                 return chain.filter(exchange.mutate().request(modifiedRequest).build());
             } catch (Exception e) {
+                System.out.println("JWT ERROR: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+                exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
                 return exchange.getResponse().setComplete();
             }
         };
