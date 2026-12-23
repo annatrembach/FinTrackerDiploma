@@ -159,7 +159,7 @@ FinTrackerDiploma/
  
 The service consumes transaction events from RabbitMQ. When an **income** transaction linked to a goal is created, the goal's progress is updated, and the goal is marked as completed once the target is reached.
  
-## AI Service (8084)
+## AI Service
  
 - AI chat with tool calling
 - Documentation assistant (RAG)
@@ -276,7 +276,7 @@ Silpo requires a selected branch and time slot in the shopping cart. If they are
 A quick overview of the current balance, recent transactions, savings goals and income/expense charts.
  
 <p align="center">
-  <img src="pages/DashboardPage.png" alt="Dashboard" width="900"/>
+  <img src="pages/DashboardPage.jpg" alt="Dashboard" width="900"/>
 </p>
  
 ## Transactions
@@ -284,7 +284,7 @@ A quick overview of the current balance, recent transactions, savings goals and 
 Add, edit, delete, filter and sort transactions, and manage categories.
  
 <p align="center">
-  <img src="pages/TransactionsPage.png" alt="Transactions" width="900"/>
+  <img src="pages/TransactionsPage.jpg" alt="Transactions" width="900"/>
 </p>
  
 ## Scheduled Transactions
